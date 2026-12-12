@@ -14,7 +14,7 @@ Buka situsnya (alamat Netlify) di browser mana pun. Di iPad: Safari → Bagikan 
 Di Chrome/Android/desktop ada tombol Pasang di bilah alamat.
 
 1. **Daftar lagu** (`index.html`): **+ Tambah lagu** (atau seret file). File dibaca dan didekode di browser, diunggah ke Supabase Storage,
-   dianalisis di Web Worker, lalu hasilnya disimpan. Satu file satu kali (hemat RAM iPad). Batas: 50 MB dan 15 menit. File yang sama (hash isi) ditolak.
+   dianalisis di Web Worker, lalu hasilnya disimpan. Satu file satu kali (hemat RAM iPad). Batas: 50 MB (batas Supabase Free) dan 60 menit; lagu 40-60 menit bisa kehabisan RAM di iPad/HP lama, jadi unggah dari laptop. File yang sama (hash isi) ditolak.
    Tersedia juga **Analisis ulang**, **Ekspor .lab**, **Impor .lab** (jadi versi koreksi), **Hapus**, dan **Ekspor semua label (JSON)** untuk cadangan.
 2. **Pemutar** (`player.html`, tombol **▶ Buka pemutar**): lihat bagian di bawah.
 3. **Mode edit** di pemutar untuk mengoreksi chord.

@@ -2,7 +2,7 @@
 // Tidak butuh ffmpeg: Safari/Chrome membaca mp3, m4a, mp4 (AAC), dan wav sendiri.
 
 export const TARGET_SAMPLE_RATE = 22050;
-export const MAX_DURATION_SEC = 15 * 60; // lebih dari ini memakan terlalu banyak RAM di iPad
+export const MAX_DURATION_SEC = 60 * 60; // 60 menit butuh ±0,6-1 GB RAM saat dekode: aman di laptop, bisa gagal di iPad/HP lama
 
 /** Rata-rata semua kanal jadi satu kanal. */
 export function downmixToMono(channels) {
@@ -61,7 +61,7 @@ export async function decodeAudio(arrayBuffer) {
   try {
     decoded = await ctx.decodeAudioData(arrayBuffer.slice(0)); // salinan: decodeAudioData mengosongkan buffer
   } catch {
-    throw new Error('Browser tidak bisa membaca audio dari file ini. Coba format mp3, m4a, atau wav.');
+    throw new Error('Browser tidak bisa membaca audio dari file ini, atau file terlalu panjang untuk memori perangkat ini. Coba format mp3, m4a, atau wav, atau unggah dari laptop.');
   }
   const channels = Array.from({ length: decoded.numberOfChannels }, (_, c) => decoded.getChannelData(c));
   let samples = downmixToMono(channels);
